@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("USER")
+  nik       String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PendaftarRehabilitasi {
+  id              String    @id @default(cuid())
+  namaLengkap     String
+  nik             String    @unique
+  jenisKelamin   String
+  tanggalLahir   DateTime
+  alamat         String
+  nomorHp        String
+  namaWali       String
+  nomorHpWali    String
+  keluhanSingkat String
+  jenisLayanan    String
+  tanggalDaftar  DateTime  @default(now())
+  status         String    @default("MENUNGGU")
+  tanggalAsesmen DateTime?
+  jamAsesmen     String?
+  lokasiAsesmen  String?
+  catatanAdmin   String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
